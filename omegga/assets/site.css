@@ -179,9 +179,9 @@ a:hover { text-decoration-color: var(--violet); }
 .partner .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .partner-deal { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .partner-deal div { padding: 22px 22px 20px; border-radius: 18px; border: 1px solid var(--hair); background: rgba(255, 255, 255, .035); }
-.partner-deal dt { font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 740; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; width: max-content; }
+.partner-deal dt { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 730; letter-spacing: -.04em; line-height: 1.05; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .1em; }
 .partner-deal dd { margin: 10px 0 0; color: var(--dim); font-size: 15px; line-height: 1.4; }
-.tile .num { margin-bottom: 14px; font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 740; letter-spacing: -.05em; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; width: max-content; max-width: 100%; }
+.tile .num { margin-bottom: 14px; font-size: clamp(1.7rem, 2.6vw, 2.25rem); font-weight: 740; letter-spacing: -.05em; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; width: max-content; max-width: 100%; }
 @media (max-width: 860px) { .partner { grid-template-columns: minmax(0, 1fr); padding: 30px 24px; border-radius: 22px; } }
 @media (max-width: 420px) { .partner-deal { grid-template-columns: minmax(0, 1fr); } }
 
