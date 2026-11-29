@@ -16,11 +16,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=9" defer></script>
-<script src="assets/screen.js?v=9" defer></script>
-<script src="assets/fx.js?v=9" defer></script>
+<script src="assets/flux.js?v=10" defer></script>
+<script src="assets/screen.js?v=10" defer></script>
+<script src="assets/fx.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -69,8 +69,8 @@
         <h2 id="t-film" data-split>Omegga<br>en 80 secondes.</h2>
       </div>
       <div class="film-frame" data-film>
-        <video preload="none" playsinline poster="assets/film.webp?v=9" aria-label="Vidéo de présentation d'Omegga (1 min 20)">
-          <source src="assets/video/presentation.mp4?v=9" type="video/mp4">
+        <video preload="none" playsinline poster="assets/film.webp?v=10" aria-label="Vidéo de présentation d'Omegga (1 min 20)">
+          <source src="assets/video/presentation.mp4?v=10" type="video/mp4">
         </video>
         <button type="button" class="film-play" aria-label="Lire la vidéo de présentation"><span class="ring" data-magnet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="lab">Lire la vidéo<small>1 min 20, avec musique</small></span></button>
       </div>
@@ -92,11 +92,11 @@
           <article><h3>Trader depuis le graphique.</h3><p>Tes ordres sur le graphique ou le DOM, stop et objectifs en ticks, en points ou en dollars. Un compte démo pour t'entraîner, le réel par Quantower quand tu l'actives, et un garde-fou qui te stoppe à ta limite du jour.</p><p class="tags"><span>Toutes les formules</span></p></article>
         </div>
         <figure class="tour-stage">
-          <img src="assets/tour-footprint.webp?v=9" width="2240" height="1260" alt="Le footprint du NQ en 1 minute : volumes vendeurs et acheteurs à chaque prix, delta et volume de chaque bougie, CVD en dessous." class="on">
-          <img src="assets/tour-niveaux.webp?v=9" width="2240" height="1260" alt="Le NQ en 5 minutes avec le VWAP et ses écarts, les hauts et bas de l'Asie et de Londres, les niveaux de la veille et le profil de volume à droite." loading="lazy">
-          <img src="assets/tour-swing.webp?v=9" width="2240" height="1260" alt="Swing Flow sur le NQ en 1 minute : jambes, cassure, retracements de Fibonacci et points de chaque jambe." loading="lazy">
-          <img src="assets/tour-macro.webp?v=9" width="2240" height="1260" alt="La page Macro à gauche (marchés du CME, fourchette de la Fed, probabilités de la prochaine réunion) et le graphique du NQ à droite." loading="lazy">
-          <img src="assets/tour-trading.webp?v=9" width="2240" height="1260" alt="Un ordre démo sur le NQ, avec son stop et son objectif sur le graphique, et le ticket de trading à droite." loading="lazy">
+          <img src="assets/tour-footprint.webp?v=10" width="2240" height="1260" alt="Le footprint du NQ en 1 minute : volumes vendeurs et acheteurs à chaque prix, delta et volume de chaque bougie, CVD en dessous." class="on">
+          <img src="assets/tour-niveaux.webp?v=10" width="2240" height="1260" alt="Le NQ en 5 minutes avec le VWAP et ses écarts, les hauts et bas de l'Asie et de Londres, les niveaux de la veille et le profil de volume à droite." loading="lazy">
+          <img src="assets/tour-swing.webp?v=10" width="2240" height="1260" alt="Swing Flow sur le NQ en 1 minute : jambes, cassure, retracements de Fibonacci et points de chaque jambe." loading="lazy">
+          <img src="assets/tour-macro.webp?v=10" width="2240" height="1260" alt="La page Macro à gauche (marchés du CME, fourchette de la Fed, probabilités de la prochaine réunion) et le graphique du NQ à droite." loading="lazy">
+          <img src="assets/tour-trading.webp?v=10" width="2240" height="1260" alt="Un ordre démo sur le NQ, avec son stop et son objectif sur le graphique, et le ticket de trading à droite." loading="lazy">
           <figcaption class="tour-cap">Captures d'Omegga, données de démonstration</figcaption>
         </figure>
       </div>
@@ -168,6 +168,7 @@
         <details><summary>Ça marche avec ma prop firm ?</summary><p>Omegga marche avec tout compte connecté par Rithmic qui a les données du CME, comme les comptes de Lucid Trading. Avant de trader avec, vérifie les règles de ta prop firm sur les logiciels tiers.</p></details>
         <details><summary>Quels marchés ?</summary><p>Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&amp;P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Les options et le gamma, eux, sont calculés pour le Nasdaq (QQQ ramené sur le NQ).</p></details>
         <details><summary>Omegga passe des ordres tout seul ?</summary><p>Non. Il ne prend aucune décision : c'est toi qui passes tes ordres, sur le graphique ou le DOM. Le trading réel est désactivé au départ, et le copieur ne fait que recopier tes ordres sur tes autres comptes.</p></details>
+        <details><summary>Une question, un souci ?</summary><p>Rejoins notre Discord, <a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Noweiz HUB</a>, et ouvre un ticket dans <strong class="tk">#🥇｜ticket</strong> : on te répond là-bas. C'est aussi là que se font les demandes de partenariat.</p></details>
       </div>
       <p class="after rv"><a class="more" href="questions.html">Toutes les questions<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
     </div>
@@ -200,7 +201,7 @@
 <footer class="foot">
   <div class="wrap">
     <p>Omegga est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à Rithmic, ni à Lucid Trading.</p>
-    <nav aria-label="Liens"><a href="./">Accueil</a><a href="formules.html">Comparer les formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="partenaires.html">Devenir partenaire</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="mailto:omegga.support@proton.me">Contact</a></nav>
+    <nav aria-label="Liens"><a href="./">Accueil</a><a href="formules.html">Comparer les formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="partenaires.html">Devenir partenaire</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="https://discord.gg/zVJuSdCjSG" rel="noopener">Contact (Discord)</a></nav>
     <p>© 2026 Azulix</p>
   </div>
 </footer>
