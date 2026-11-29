@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer Omegga · pas à pas</title>
+<meta name="description" content="Installer Omegga en 30 minutes : la vidéo de 14 minutes chapitre par chapitre, ce qu&#x27;il te faut et les 6 étapes.">
+<meta name="theme-color" content="#05040B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Installer Omegga · pas à pas">
+<meta property="og:description" content="Installer Omegga en 30 minutes : la vidéo de 14 minutes chapitre par chapitre, ce qu&#x27;il te faut et les 6 étapes.">
+<meta property="og:image" content="https://azulixnq.github.io/omegga/assets/apercu.webp">
+<meta property="og:url" content="https://azulixnq.github.io/omegga/installation.html">
+<link rel="canonical" href="https://azulixnq.github.io/omegga/installation.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=6">
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=6" defer></script>
+<script src="assets/fx.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".5" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C6CFF"/><stop offset=".35" stop-color="#9B7CFF"/><stop offset=".65" stop-color="#55C6F2"/><stop offset="1" stop-color="#15F5BA"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="./#tour">Le tour</a><a href="./#formules">Formules</a><a href="installation.html" aria-current="page">Installation</a><a href="questions.html">Questions</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page">
+    <div class="wrap">
+      <h1 data-split>Installé<br>en 30 minutes.</h1>
+      <p class="lede rv" style="--d:.3s">L'installation se fait une fois. Ensuite, un double-clic sur l'icône Omegga ouvre Quantower et le terminal.</p>
+      <div class="tuto rv" style="--d:.4s">
+        <video class="tuto-video" controls preload="none" playsinline poster="assets/installation.webp" aria-label="Vidéo : installer Omegga, étape par étape (14 min)" data-tuto>
+          <source src="assets/video/installation.mp4" type="video/mp4">
+        </video>
+        <div class="tuto-side glass">
+          <h2>La vidéo, chapitre par chapitre</h2>
+          <ol class="chap" data-chap>
+            <li><button type="button" data-t="0"><span class="n">1</span><span class="c">Ce qu'il te faut</span><span class="t">0:00</span></button></li>
+            <li><button type="button" data-t="57"><span class="n">2</span><span class="c">Ton abonnement</span><span class="t">0:57</span></button></li>
+            <li><button type="button" data-t="141"><span class="n">3</span><span class="c">Ta clé</span><span class="t">2:21</span></button></li>
+            <li><button type="button" data-t="198"><span class="n">4</span><span class="c">Tu as déjà une clé ?</span><span class="t">3:18</span></button></li>
+            <li><button type="button" data-t="325"><span class="n">5</span><span class="c">L'installation</span><span class="t">5:25</span></button></li>
+            <li><button type="button" data-t="419"><span class="n">6</span><span class="c">Quantower</span><span class="t">6:59</span></button></li>
+            <li><button type="button" data-t="636"><span class="n">7</span><span class="c">Lancer et activer</span><span class="t">10:36</span></button></li>
+            <li><button type="button" data-t="722"><span class="n">8</span><span class="c">Au quotidien</span><span class="t">12:02</span></button></li>
+          </ol>
+          <p class="tuto-note">14 minutes, sans voix : tout est écrit à l'écran. Mets en pause à chaque étape.</p>
+        </div>
+      </div>
+      <div class="sec install rv">
+        <div>
+          <h2>Ce qu'il te faut</h2>
+          <ul class="req">
+            <li><b>Un PC sous Windows 10 ou 11</b><span>Omegga ne tourne pas sur Mac.</span></li>
+            <li><b>Google Chrome</b><span>Omegga s'ouvre dans sa propre fenêtre Chrome.</span></li>
+            <li><b>Quantower</b><span>La version gratuite suffit.</span></li>
+            <li><b>Un compte connecté par Rithmic</b><span>Avec les données du CME, comme les comptes de prop firm de Lucid Trading.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Les étapes</h2>
+          <ol class="steps">
+            <li><b>Prends ta formule</b><span>Ta clé de licence arrive tout de suite, sur Whop.</span></li>
+            <li><b>Télécharge Omegga</b><span>Sur Whop, dans ta page Omegga : copie ta clé, clique sur « Download », colle-la et télécharge le kit.</span></li>
+            <li><b>Installe-le</b><span>Extrais le zip, puis double-clique sur « Installer Omegga ». Si Windows prévient : « Informations complémentaires », puis « Exécuter quand même ».</span></li>
+            <li><b>Connecte Quantower</b><span>Avec les identifiants Rithmic de ta prop firm. Dans « Connection settings », coche « Enable 'Market by Order' (MBO) mode », puis reconnecte-toi : sans lui, la heatmap et le carnet restent vides.</span></li>
+            <li><b>Ajoute le pont</b><span>Sur un graphique NQ ou MNQ (contrat en cours), ajoute l'indicateur « Omegga Bridge », puis enregistre ton espace de travail. Un seul graphique suffit pour tous les marchés.</span></li>
+            <li><b>Lance Omegga et colle ta clé</b><span>Double-clique sur l'icône Omegga, colle ta clé et clique sur « Activer ».</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="sec">
+        <h2>Au premier lancement</h2>
+        <div class="faq rv" style="margin-top:0">
+          <details open><summary>Mes graphiques sont longs à se remplir au premier lancement ?</summary><p>C'est normal : Quantower télécharge ton historique chez Rithmic. La semaine en cours arrive d'abord, puis les séances plus anciennes, en arrière-plan. Laisse Omegga ouvert quelques minutes. Aux lancements suivants, c'est immédiat : tout est gardé sur ton PC.</p></details>
+          <details><summary>Pourquoi mes graphiques sont vides le week-end ?</summary><p>Le week-end, Rithmic n'envoie pas l'historique : Quantower ne rend que ce qu'il a déjà gardé. Si tu installes Omegga un samedi ou un dimanche, tes graphiques se remplissent tout seuls dès que Rithmic le redonne ; Omegga réessaie toutes les 5 minutes.</p></details>
+          <details><summary>On m'a donné une clé, je n'ai rien acheté ?</summary><p>Une clé qui commence par OMEGGA- (bêta-testeur, partenaire, cadeau) suffit, sans abonnement ni compte Whop. Ouvre <b>omegga.azulix.workers.dev</b> dans Chrome, colle ta clé, télécharge le kit, puis installe Omegga et colle la même clé au lancement.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Omegga est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="./">Accueil</a><a href="formules.html">Comparer les formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="mailto:omegga.support@proton.me">Contact</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+</body>
+</html>

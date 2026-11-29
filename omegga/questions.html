@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions fréquentes · Omegga</title>
+<meta name="description" content="L&#x27;essai gratuit, les prop firms, les marchés, l&#x27;historique, la licence et l&#x27;abonnement : les réponses sur Omegga.">
+<meta name="theme-color" content="#05040B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Questions fréquentes · Omegga">
+<meta property="og:description" content="L&#x27;essai gratuit, les prop firms, les marchés, l&#x27;historique, la licence et l&#x27;abonnement : les réponses sur Omegga.">
+<meta property="og:image" content="https://azulixnq.github.io/omegga/assets/apercu.webp">
+<meta property="og:url" content="https://azulixnq.github.io/omegga/questions.html">
+<link rel="canonical" href="https://azulixnq.github.io/omegga/questions.html">
+<link rel="icon" type="image/svg+xml" href="assets/omegga.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
+<link rel="apple-touch-icon" href="assets/omegga-180.png">
+<link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=6">
+<script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
+<script src="assets/flux.js?v=6" defer></script>
+<script src="assets/fx.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="flux" data-flux=".5" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C6CFF"/><stop offset=".35" stop-color="#9B7CFF"/><stop offset=".65" stop-color="#55C6F2"/><stop offset="1" stop-color="#15F5BA"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <nav class="nav" aria-label="Menu"><a href="./#tour">Le tour</a><a href="./#formules">Formules</a><a href="installation.html">Installation</a><a href="questions.html" aria-current="page">Questions</a></nav>
+    <a class="btn btn-buy btn-sm" href="./#formules">Essayer 48 h</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="page">
+    <div class="wrap">
+      <h1 data-split>Toutes<br>les questions.</h1>
+      <div class="faq rv" style="--d:.3s;margin-top:20px">
+        <h2>Avant d'essayer</h2>
+        <details open><summary>Comment marche l'essai gratuit ?</summary><p>Il existe sur les formules au mois. Tu mets ta carte, mais rien n'est prélevé pendant 48 h : tu as Omegga en entier, avec ta clé. Pour ne pas continuer, annule depuis ton compte Whop avant la fin des 48 h.</p></details>
+        <details><summary>Ça marche avec ma prop firm ?</summary><p>Omegga marche avec tout compte connecté par Rithmic qui a les données du CME, comme les comptes de Lucid Trading. Avant de trader avec, vérifie les règles de ta prop firm sur les logiciels tiers.</p></details>
+        <details><summary>Quels marchés ?</summary><p>Les futures du CME les plus tradés en order flow : le Nasdaq (NQ, MNQ), le S&amp;P 500 (ES, MES) et l'or (GC, MGC), en graphique comme en trading. Le ticket propose toujours les deux contrats du marché du graphique actif. Les options et le gamma, eux, sont calculés pour le Nasdaq (QQQ ramené sur le NQ).</p></details>
+        <details><summary>Omegga passe des ordres tout seul ?</summary><p>Non. Il ne prend aucune décision : c'est toi qui passes tes ordres, sur le graphique ou le DOM. Le trading réel est désactivé au départ, et le copieur ne fait que recopier tes ordres sur tes autres comptes.</p></details>
+        <details><summary>Et sur Mac ?</summary><p>Non : Omegga tourne sur Windows 10 ou 11, comme Quantower.</p></details>
+        <h2>Les données</h2>
+        <details><summary>D'où vient l'historique, et jusqu'où ?</summary><p>De ton propre compte Rithmic, par Quantower : 30 jours en Basic, 2 mois en Pro, et en Max 2 mois trade par trade puis jusqu'à 6 mois à la minute. Chaque séance complète est gardée sur ton PC, et Omegga vérifie qu'il ne manque rien : une séance incomplète est retéléchargée, et signalée sur le graphique si le trou reste.</p></details>
+        <details><summary>Mes graphiques sont longs à se remplir au premier lancement ?</summary><p>C'est normal : Quantower télécharge ton historique chez Rithmic. La semaine en cours arrive d'abord, puis les séances plus anciennes, en arrière-plan. Laisse Omegga ouvert quelques minutes. Aux lancements suivants, c'est immédiat : tout est gardé sur ton PC.</p></details>
+        <details><summary>Pourquoi mes graphiques sont vides le week-end ?</summary><p>Le week-end, Rithmic n'envoie pas l'historique : Quantower ne rend que ce qu'il a déjà gardé. Si tu installes Omegga un samedi ou un dimanche, tes graphiques se remplissent tout seuls dès que Rithmic le redonne ; Omegga réessaie toutes les 5 minutes.</p></details>
+        <details><summary>Où vont mes données ?</summary><p>Tes données de marché et de compte restent sur ton PC : Omegga les lit dans ton Quantower et ne les envoie nulle part. Seule ta clé est vérifiée de temps en temps, avec une empreinte de ton PC, et Omegga marche aussi quelques jours sans internet.</p></details>
+        <h2>La licence et l'abonnement</h2>
+        <details><summary>Je peux l'installer sur plusieurs PC ?</summary><p>Une clé marche sur 1 PC. Pour changer de PC, libère l'ancien dans Paramètres, puis Licence, et entre ta clé sur le nouveau.</p></details>
+        <details><summary>On m'a donné une clé, je n'ai rien acheté ?</summary><p>Une clé qui commence par OMEGGA- (bêta-testeur, partenaire, cadeau) suffit, sans abonnement ni compte Whop. Ouvre <b>omegga.azulix.workers.dev</b> dans Chrome, colle ta clé, télécharge le kit, puis installe Omegga et colle la même clé au lancement.</p></details>
+        <details><summary>Comment j'arrête mon abonnement ?</summary><p>Depuis ton compte Whop, quand tu veux. Il ne se renouvelle plus, et Omegga marche jusqu'à la fin de la période déjà payée.</p></details>
+        <details><summary>Une question, un souci ?</summary><p>Écris à <a href="mailto:omegga.support@proton.me">omegga.support@proton.me</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Omegga est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à Rithmic, ni à Lucid Trading.</p>
+    <nav aria-label="Liens"><a href="./">Accueil</a><a href="formules.html">Comparer les formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="mailto:omegga.support@proton.me">Contact</a></nav>
+    <p>© 2026 Azulix</p>
+  </div>
+</footer>
+</body>
+</html>
