@@ -1,4 +1,4 @@
-/* Omegga : les animations du site (titres, apparitions, écran qui se redresse, défilement « cinéma », lueurs).
+/* Omegga : les animations du site (titres, apparitions, écran qui se redresse, tour à onglets, lueurs).
    Tout s'arrête si le visiteur a demandé moins d'animations (prefers-reduced-motion). */
 (function () {
   'use strict';
@@ -21,18 +21,11 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  /* le défilement : la barre de progression, l'écran et la vidéo qui se redressent, le tour « cinéma » */
-  var top = $('.top'), bar = $('.progress i'), screen = $('.screen'), film = $('[data-film]'), cine = $('[data-cine]');
-  var arts = cine ? $$('.cine-texts article', cine) : [], imgs = cine ? $$('.cine-stage img', cine) : [], rail = cine ? $$('.cine-rail button', cine) : [], cur = -1, mxp = 0, myp = 0;
+  /* le défilement : la barre de progression, l'écran et la vidéo qui se redressent */
+  var top = $('.top'), bar = $('.progress i'), screen = $('.screen'), film = $('[data-film]'), mxp = 0, myp = 0;
   function tilt(el, from, span, deg, sc) {
     var r = el.getBoundingClientRect(), vh = window.innerHeight, p = ease(clamp((from * vh - r.top) / (span * vh), 0, 1));
     return 'perspective(1800px) rotateX(' + ((1 - p) * deg).toFixed(2) + 'deg) scale(' + (sc + (1 - sc) * p).toFixed(4) + ')';
-  }
-  function setStep(i) {
-    if (i === cur) return; cur = i;
-    arts.forEach(function (a, k) { a.classList.toggle('on', k === i); a.classList.toggle('past', k < i); });
-    imgs.forEach(function (m, k) { m.classList.toggle('shown', k <= i); m.classList.toggle('on', k === i); });
-    rail.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
   }
   var ticking = false;
   function onScroll() {
@@ -44,16 +37,34 @@
       if (screen) screen.style.transform = tilt(screen, .98, .62, 15, .93) + ' rotateY(' + (mxp * 3).toFixed(2) + 'deg)';
       if (film) film.style.transform = tilt(film, 1, .7, 18, .86);
     }
-    if (cine) {
-      var r = cine.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh), 0, .9999), n = arts.length, i = Math.floor(p * n), sub = p * n - i;
-      setStep(i);
-      cine.style.setProperty('--sub', sub.toFixed(3)); cine.style.setProperty('--all', p.toFixed(4));
-    }
   }
   function ask() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
-  if (cine) { cine.classList.add('live'); rail.forEach(function (b, k) { b.addEventListener('click', function () { var r = cine.getBoundingClientRect(), topY = window.scrollY + r.top, span = r.height - window.innerHeight; window.scrollTo({ top: topY + span * (k + .35) / arts.length, behavior: still ? 'auto' : 'smooth' }); }); }); }
   onScroll();
+
+  /* le tour : cinq onglets. Il avance tout seul tant qu'on le regarde sans y toucher ; un clic, et c'est le visiteur qui choisit. */
+  var tour = $('[data-tour]');
+  if (tour) {
+    var tabs = $$('.tour-tabs button', tour), arts = $$('.tour-texts article', tour), imgs = $$('.tour-stage img', tour), cur = 0;
+    var show = function (i) {
+      if (i === cur) return;
+      imgs.forEach(function (m, k) { m.classList.toggle('was', k === cur); m.classList.toggle('on', k === i); });
+      arts.forEach(function (a, k) { a.classList.toggle('on', k === i); });
+      tabs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      cur = i;
+      var b = tabs[i], box = b.parentNode; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    };
+    tabs.forEach(function (b, k) {
+      b.addEventListener('click', function () { tour.classList.add('manual'); show(k); });
+      b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); var n = (k + d + tabs.length) % tabs.length; tour.classList.add('manual'); show(n); tabs[n].focus(); });
+      $('i', b).addEventListener('animationend', function () { if (k === cur && !tour.classList.contains('manual')) show((k + 1) % tabs.length); });
+    });
+    var body = $('.tour-body', tour);
+    body.addEventListener('pointerenter', function () { tour.classList.add('hold'); }); body.addEventListener('pointerleave', function () { tour.classList.remove('hold'); });
+    tour.classList.add('live', 'away');
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { tour.classList.toggle('away', !es[0].isIntersecting); }, { threshold: .4 }).observe(body);
+    else tour.classList.remove('away');
+  }
 
   /* la lueur qui suit la souris sur les cartes en verre */
   $$('.glow').forEach(function (g) { g.addEventListener('pointermove', function (e) { var r = g.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });

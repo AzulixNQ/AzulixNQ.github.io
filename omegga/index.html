@@ -16,11 +16,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=6" defer></script>
-<script src="assets/screen.js?v=6" defer></script>
-<script src="assets/fx.js?v=6" defer></script>
+<script src="assets/flux.js?v=7" defer></script>
+<script src="assets/screen.js?v=7" defer></script>
+<script src="assets/fx.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -69,35 +69,35 @@
         <h2 id="t-film" data-split>Omegga<br>en 80 secondes.</h2>
       </div>
       <div class="film-frame" data-film>
-        <video preload="none" playsinline poster="assets/tour-niveaux.webp" aria-label="Vidéo de présentation d'Omegga (1 min 20)">
-          <source src="assets/video/presentation.mp4?v=6" type="video/mp4">
+        <video preload="none" playsinline poster="assets/film.webp?v=7" aria-label="Vidéo de présentation d'Omegga (1 min 20)">
+          <source src="assets/video/presentation.mp4?v=7" type="video/mp4">
         </video>
         <button type="button" class="film-play" aria-label="Lire la vidéo de présentation"><span class="ring" data-magnet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="lab">Lire la vidéo<small>1 min 20, avec musique</small></span></button>
       </div>
     </div>
   </section>
 
-  <section class="cine" id="tour" data-cine aria-labelledby="t-tour">
-    <h2 class="vh" id="t-tour">Le tour d'Omegga</h2>
-    <div class="cine-stick">
-      <div class="wrap cine-grid">
-        <div class="cine-copy">
-          <div class="cine-texts">
-          <article class="on"><h3>Qui agresse, à chaque prix.</h3><p>Les achats et les ventes au marché à chaque prix de la bougie, les déséquilibres, le delta et le CVD. Les gros trades en bulles ; les absorptions et les divergences marquées sur le graphique.</p><p class="tags" style="margin-top:22px"><span>Toutes les formules</span><span class="pro">Divergences et absorption : Pro</span></p></article>
-          <article><h3>Les niveaux qui comptent.</h3><p>Profils de volume de la semaine et de chaque séance, VWAP et leurs écarts, TPO, haut et bas de l'Asie et de Londres. Les zones où le marché réagit, sans rien tracer à la main.</p><p class="tags" style="margin-top:22px"><span>Toutes les formules</span></p></article>
-          <article><h3>Les jambes du marché.</h3><p>Sommets et creux confirmés, cassures, retracements de Fibonacci, points, durée et CVD de chaque jambe, tracés tout seuls. Une lecture, pas un signal.</p><p class="tags" style="margin-top:22px"><span class="max">Max</span></p></article>
-          <article><h3>Le contexte avant l'ouverture.</h3><p>Les autres marchés du CME, ce que les futures attendent de la Fed à chaque réunion, les taux américains et le positionnement COT, sur une seule page.</p><p class="tags" style="margin-top:22px"><span class="pro">Pro</span></p></article>
-          <article><h3>Trader depuis le graphique.</h3><p>Tes ordres sur le graphique ou le DOM, stop et objectifs en ticks, en points ou en dollars. Un compte démo pour t'entraîner, le réel par Quantower quand tu l'actives, et un garde-fou qui te stoppe à ta limite du jour.</p><p class="tags" style="margin-top:22px"><span>Toutes les formules</span></p></article>
-          </div>
-          <ol class="cine-rail" aria-label="Les écrans du tour"><li><button type="button" class="on">Footprint</button></li><li><button type="button">Niveaux</button></li><li><button type="button">Swing Flow</button></li><li><button type="button">Macro</button></li><li><button type="button">Trading</button></li></ol>
+  <section class="blk tour" id="tour" data-tour aria-labelledby="t-tour">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="t-tour" data-split>Tout Omegga,<br>en cinq écrans.</h2>
+      </div>
+      <div class="tour-tabs rv" role="group" aria-label="Choisir un écran d'Omegga"><button type="button" aria-pressed="true">Footprint<i></i></button><button type="button" aria-pressed="false">Niveaux<i></i></button><button type="button" aria-pressed="false">Swing Flow<i></i></button><button type="button" aria-pressed="false">Macro<i></i></button><button type="button" aria-pressed="false">Trading<i></i></button></div>
+      <div class="tour-body rv" style="--d:.1s">
+        <div class="tour-texts">
+          <article class="on"><h3>Qui agresse, à chaque prix.</h3><p>Les achats et les ventes au marché à chaque prix de la bougie, les déséquilibres, le delta et le CVD. Les gros trades en bulles ; les absorptions et les divergences marquées sur le graphique.</p><p class="tags"><span>Toutes les formules</span><span class="pro">Divergences et absorption : Pro</span></p></article>
+          <article><h3>Les niveaux qui comptent.</h3><p>VWAP et leurs écarts, profils de volume et TPO, hauts et bas de l'Asie et de Londres, niveaux de la veille. Les zones où le marché réagit, sans rien tracer à la main.</p><p class="tags"><span>Toutes les formules</span></p></article>
+          <article><h3>Les jambes du marché.</h3><p>Sommets et creux confirmés, cassures, retracements de Fibonacci, points, durée et CVD de chaque jambe, tracés tout seuls. Une lecture, pas un signal.</p><p class="tags"><span class="max">Max</span></p></article>
+          <article><h3>Le contexte avant l'ouverture.</h3><p>Les autres marchés du CME, ce que les futures attendent de la Fed à chaque réunion, les taux américains et le positionnement COT, sur une seule page.</p><p class="tags"><span class="pro">Pro</span></p></article>
+          <article><h3>Trader depuis le graphique.</h3><p>Tes ordres sur le graphique ou le DOM, stop et objectifs en ticks, en points ou en dollars. Un compte démo pour t'entraîner, le réel par Quantower quand tu l'actives, et un garde-fou qui te stoppe à ta limite du jour.</p><p class="tags"><span>Toutes les formules</span></p></article>
         </div>
-        <figure class="cine-stage">
-        <img src="assets/tour-footprint.webp" width="2400" height="1350" alt="Le footprint du NQ en 1 minute : volumes acheteurs et vendeurs à chaque prix, gros trades en bulles, delta et CVD." class="shown on">
-        <img src="assets/tour-niveaux.webp" width="2400" height="1350" alt="Le NQ en 5 minutes avec le profil de la semaine, les profils de chaque séance et le VWAP de la semaine, et le TPO à droite." loading="lazy">
-        <img src="assets/tour-swing.webp" width="2400" height="1350" alt="Swing Flow sur le NQ en 1 minute : jambes, cassure, retracements de Fibonacci et points de chaque jambe." loading="lazy">
-        <img src="assets/tour-macro.webp" width="2400" height="1350" alt="La page Macro : marchés du CME, fourchette de la Fed, probabilités de la prochaine réunion et taux américains." loading="lazy">
-        <img src="assets/tour-trading.webp" width="2400" height="1350" alt="Des ordres démo sur le MNQ, avec leur stop et leur objectif sur le graphique, et le ticket de trading à droite." loading="lazy">
-          <figcaption class="cine-cap">Captures d'Omegga, données de démonstration</figcaption>
+        <figure class="tour-stage">
+          <img src="assets/tour-footprint.webp?v=7" width="2240" height="1260" alt="Le footprint du NQ en 1 minute : volumes vendeurs et acheteurs à chaque prix, delta et volume de chaque bougie, CVD en dessous." class="on">
+          <img src="assets/tour-niveaux.webp?v=7" width="2240" height="1260" alt="Le NQ en 5 minutes avec le VWAP et ses écarts, les hauts et bas de l'Asie et de Londres, les niveaux de la veille et le profil de volume à droite." loading="lazy">
+          <img src="assets/tour-swing.webp?v=7" width="2240" height="1260" alt="Swing Flow sur le NQ en 1 minute : jambes, cassure, retracements de Fibonacci et points de chaque jambe." loading="lazy">
+          <img src="assets/tour-macro.webp?v=7" width="2240" height="1260" alt="La page Macro à gauche (marchés du CME, fourchette de la Fed, probabilités de la prochaine réunion) et le graphique du NQ à droite." loading="lazy">
+          <img src="assets/tour-trading.webp?v=7" width="2240" height="1260" alt="Un ordre démo sur le NQ, avec son stop et son objectif sur le graphique, et le ticket de trading à droite." loading="lazy">
+          <figcaption class="tour-cap">Captures d'Omegga, données de démonstration</figcaption>
         </figure>
       </div>
     </div>
@@ -173,6 +173,22 @@
     </div>
   </section>
 
+  <section class="blk" id="partenaires" aria-labelledby="t-part">
+    <div class="wrap">
+      <div class="partner glass glow rv">
+        <div class="partner-copy">
+          <h2 id="t-part">Deviens partenaire.</h2>
+          <p>Tu parles de trading de futures à une communauté ? Fais-lui découvrir Omegga avec un lien et un code à ton nom.</p>
+          <a class="btn btn-ghost" href="partenaires.html" data-magnet>Voir le programme<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <dl class="partner-deal">
+          <div><dt>−10&nbsp;%</dt><dd>pour ta communauté, sur son abonnement</dd></div>
+          <div><dt>10&nbsp;%</dt><dd>de commission pour toi</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="end" aria-labelledby="t-end">
     <svg class="omega draw" viewBox="10 11 44 40" aria-hidden="true"><path pathLength="1" d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00"/></svg>
     <h2 class="big" id="t-end" data-split>Prêt à lire<br>le flux ?</h2>
@@ -184,7 +200,7 @@
 <footer class="foot">
   <div class="wrap">
     <p>Omegga est un outil d'analyse et d'exécution, pas un service de signaux ni un conseil en investissement. Le trading de contrats à terme comporte un risque élevé de perte, qui peut dépasser ta mise. Omegga n'est lié ni au CME, ni à Quantower, ni à Rithmic, ni à Lucid Trading.</p>
-    <nav aria-label="Liens"><a href="./">Accueil</a><a href="formules.html">Comparer les formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="mailto:omegga.support@proton.me">Contact</a></nav>
+    <nav aria-label="Liens"><a href="./">Accueil</a><a href="formules.html">Comparer les formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="partenaires.html">Devenir partenaire</a><a href="conditions.html">Conditions de vente</a><a href="mentions.html">Mentions légales et confidentialité</a><a href="mailto:omegga.support@proton.me">Contact</a></nav>
     <p>© 2026 Azulix</p>
   </div>
 </footer>
