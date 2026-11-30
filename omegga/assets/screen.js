@@ -8,8 +8,8 @@
   var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), readEl = box.querySelector('[data-read]');
   var tabs = [].slice.call(box.querySelectorAll('[data-view]'));
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var C = { ink: '#F2ECF5', dim: '#B1A6BC', faint: '#786E83', buy: '#EDE7F2', sell: '#FF4F93', line: 'rgba(122,112,135,.09)', line2: 'rgba(122,112,135,.22)' };
-  var F = 'Inter, system-ui, sans-serif', BUY = 'rgba(237,231,242,', SELL = 'rgba(255,79,147,';
+  var C = { ink: '#F2ECF5', dim: '#B1A6BC', faint: '#786E83', buy: '#F4A6C8', sell: '#8E7BC4', line: 'rgba(122,112,135,.09)', line2: 'rgba(122,112,135,.22)' };
+  var F = 'Inter, system-ui, sans-serif', BUY = 'rgba(244,166,200,', SELL = 'rgba(142,123,196,';
   var TICK = .25, ROW = 4, BAR_MS = 9000, NB = 11;          // une ligne du footprint = 1 point (4 ticks)
   var W = 0, H = 0, dpr = 1;
   // ---------- le marché simulé ----------
@@ -87,8 +87,8 @@
         ctx.fillStyle = (c.b >= c.s ? BUY : SELL) + (.06 + .22 * tot / max).toFixed(3) + ')'; ctx.fillRect(left + 12, yy - rowH / 2 + 1, colW - 16, rowH - 2);
         if (buyImb) { ctx.fillStyle = BUY + '.30)'; ctx.fillRect(cx + 2, yy - rowH / 2 + 1, colW / 2 - 6, rowH - 2); }
         if (sellImb) { ctx.fillStyle = SELL + '.34)'; ctx.fillRect(left + 12, yy - rowH / 2 + 1, colW / 2 - 14, rowH - 2); }
-        ctx.textAlign = 'right'; ctx.fillStyle = sellImb ? '#FFB3D1' : C.dim; ctx.font = (sellImb ? '700 ' : '500 ') + fs; ctx.fillText(String(c.s), cx - 5, yy);
-        ctx.textAlign = 'left'; ctx.fillStyle = buyImb ? '#FFFFFF' : C.ink; ctx.font = (buyImb ? '700 ' : '500 ') + fs; ctx.fillText(String(c.b), cx + 5, yy);
+        ctx.textAlign = 'right'; ctx.fillStyle = sellImb ? '#C9B6EC' : C.dim; ctx.font = (sellImb ? '700 ' : '500 ') + fs; ctx.fillText(String(c.s), cx - 5, yy);
+        ctx.textAlign = 'left'; ctx.fillStyle = buyImb ? '#FBD3E4' : C.ink; ctx.font = (buyImb ? '700 ' : '500 ') + fs; ctx.fillText(String(c.b), cx + 5, yy);
         if (pp === poc) { ctx.strokeStyle = 'rgba(242,236,245,.55)'; ctx.lineWidth = 1; ctx.strokeRect(left + 12.5, yy - rowH / 2 + 1.5, colW - 17, rowH - 3); }
       }
       ctx.restore();
@@ -133,10 +133,10 @@
       var s = book(p), big = s >= 240, bw;
       if (p < price) {                                    // les acheteurs en attente
         bw = (X(1) - X(0) - 8) * Math.min(1, s / maxB); ctx.fillStyle = BUY + (big ? '.42)' : '.16)'); ctx.fillRect(X(1) - 3 - bw, yt + 2, bw, rowH - 4);
-        ctx.textAlign = 'right'; ctx.fillStyle = big ? '#FFFFFF' : C.ink; ctx.font = (big ? '700 ' : '500 ') + '12px ' + F; ctx.fillText(String(s), X(1) - 9, y);
+        ctx.textAlign = 'right'; ctx.fillStyle = big ? '#FBD3E4' : C.ink; ctx.font = (big ? '700 ' : '500 ') + '12px ' + F; ctx.fillText(String(s), X(1) - 9, y);
       } else if (p > price) {                             // les vendeurs en attente
         bw = (X(3) - X(2) - 8) * Math.min(1, s / maxB); ctx.fillStyle = SELL + (big ? '.46)' : '.18)'); ctx.fillRect(X(2) + 3, yt + 2, bw, rowH - 4);
-        ctx.textAlign = 'left'; ctx.fillStyle = big ? '#FFB3D1' : C.ink; ctx.font = (big ? '700 ' : '500 ') + '12px ' + F; ctx.fillText(String(s), X(2) + 9, y);
+        ctx.textAlign = 'left'; ctx.fillStyle = big ? '#C9B6EC' : C.ink; ctx.font = (big ? '700 ' : '500 ') + '12px ' + F; ctx.fillText(String(s), X(2) + 9, y);
       }
       ctx.textAlign = 'center';
       if (p === price) { ctx.fillStyle = C.ink; pill(X(1) + 5, yt + 2, X(2) - X(1) - 10, rowH - 4, 5); ctx.fill(); ctx.fillStyle = '#000000'; ctx.font = '700 12px ' + F; }
@@ -166,9 +166,9 @@
     ctx.beginPath(); var started = false, lx = 0;
     for (i = 0; i < hist.length; i++) { if (hist[i].t < t0 - 500) continue; var x = X(hist[i].t), yy = Y(hist[i].p); if (!started) { ctx.moveTo(x, yy); started = true; } else ctx.lineTo(x, yy); lx = x; }
     ctx.lineTo(cw, Y(price));
-    var gl = ctx.createLinearGradient(0, 0, cw, 0); gl.addColorStop(0, 'rgba(255,61,139,.5)'); gl.addColorStop(.6, '#FF7AB3'); gl.addColorStop(1, '#F5E6EF');
+    var gl = ctx.createLinearGradient(0, 0, cw, 0); gl.addColorStop(0, 'rgba(156,136,214,.5)'); gl.addColorStop(.6, '#F4A6C8'); gl.addColorStop(1, '#FBE6F0');
     ctx.strokeStyle = gl; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.lineTo(cw, H); ctx.lineTo(0, H); ctx.closePath(); var ga = ctx.createLinearGradient(0, padT, 0, H); ga.addColorStop(0, 'rgba(255,79,147,.13)'); ga.addColorStop(1, 'rgba(255,79,147,0)'); ctx.fillStyle = ga; ctx.fill();
+    ctx.lineTo(cw, H); ctx.lineTo(0, H); ctx.closePath(); var ga = ctx.createLinearGradient(0, padT, 0, H); ga.addColorStop(0, 'rgba(244,166,200,.13)'); ga.addColorStop(1, 'rgba(244,166,200,0)'); ctx.fillStyle = ga; ctx.fill();
     // les bulles : un gros ordre au marché, à son prix
     for (i = tape.length - 1; i >= 0; i--) {
       var u = tape[i]; if (u.t < t0) continue;
@@ -205,17 +205,17 @@
     if (view === 0) {
       var b = bars[bars.length - 1], a = bars[bars.length - 2]; if (!b || !a) return; var up = b.c - a.c, d = b.delta + a.delta;
       if (d > 60 && up > 2) { txt = ['Les acheteurs montent', 'Ils prennent les ventes, niveau après niveau.']; col = C.buy; }
-      else if (d < -60 && up < -2) { txt = ['Les vendeurs poussent', 'Ils frappent les acheteurs et le prix descend.']; col = '#FF8FBE'; }
+      else if (d < -60 && up < -2) { txt = ['Les vendeurs poussent', 'Ils frappent les acheteurs et le prix descend.']; col = '#B9A8E8'; }
       else if (d > 60 && up <= 0) { txt = ['Absorption', 'Les acheteurs frappent, mais le prix ne monte pas : quelqu\'un vend en face.']; col = '#F5E6EF'; }
       else if (d < -60 && up >= 0) { txt = ['Absorption', 'Les vendeurs frappent, mais le prix tient : quelqu\'un achète en face.']; col = '#F5E6EF'; }
       else txt = ['Équilibre', 'Acheteurs et vendeurs s\'échangent le prix, sans vainqueur pour l\'instant.'];
     } else if (view === 1) {
       var best = null; for (var k = 1; k <= 9; k++) { for (var s = -1; s <= 1; s += 2) { var p = price + s * k, z = book(p); if (z >= 240 && !best) best = { p: p, z: z, s: s }; } if (best) break; }
-      if (best) { txt = [best.z + ' contrats à ' + nf(best.p), best.s > 0 ? 'Un gros vendeur attend juste au-dessus : pour monter, il faudra le manger.' : 'Un gros acheteur attend juste en dessous : pour descendre, il faudra le manger.']; col = best.s > 0 ? '#FF8FBE' : C.buy; }
+      if (best) { txt = [best.z + ' contrats à ' + nf(best.p), best.s > 0 ? 'Un gros vendeur attend juste au-dessus : pour monter, il faudra le manger.' : 'Un gros acheteur attend juste en dessous : pour descendre, il faudra le manger.']; col = best.s > 0 ? '#B9A8E8' : C.buy; }
       else txt = ['Carnet sans gros niveau', 'Rien d\'épais autour du prix : il peut bouger vite.'];
     } else {
       var e = tape[0]; if (!e) return;
-      txt = [(e.side > 0 ? 'Achat' : 'Vente') + ' de ' + e.q + ' contrats', 'Un gros ordre au marché à ' + nf(e.p) + '. Chaque bulle en est un, à son prix.']; col = e.side > 0 ? C.buy : '#FF8FBE';
+      txt = [(e.side > 0 ? 'Achat' : 'Vente') + ' de ' + e.q + ' contrats', 'Un gros ordre au marché à ' + nf(e.p) + '. Chaque bulle en est un, à son prix.']; col = e.side > 0 ? C.buy : '#B9A8E8';
     }
     var key = txt.join('|'); if (key === lastRead) return; lastRead = key;
     var bb = readEl.querySelector('b'); bb.textContent = txt[0]; bb.style.color = col; readEl.querySelector('span').textContent = txt[1];

@@ -8,7 +8,7 @@
   var W = 0, H = 0, dpr = 1, P = [], raf = 0, last = 0, T = 0, mx = -1e5, my = -1e5, COL = [];
   // la palette : le dégradé du logo, en 64 pas
   (function () {
-    var S = [[255, 61, 139], [255, 122, 179], [232, 180, 212], [245, 230, 239]], at = [0, .35, .65, 1];
+    var S = [[156, 136, 214], [190, 165, 232], [244, 166, 200], [251, 230, 240]], at = [0, .35, .65, 1];
     for (var i = 0; i < 64; i++) {
       var u = i / 63, k = 0; while (k < 2 && u > at[k + 1]) k++;
       var f = (u - at[k]) / (at[k + 1] - at[k]), a = S[k], b = S[k + 1];

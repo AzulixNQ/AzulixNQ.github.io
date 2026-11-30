@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omegga : l'order flow, enfin lisible</title>
-<meta name="description" content="Omegga, le terminal order flow des futures du CME (Nasdaq, S&amp;P 500, or) : footprint, DOM, CVD, gros trades, absorption et divergences, sur ton PC avec Quantower et tes données Rithmic. 48 h gratuites sur les formules au mois.">
+<meta name="description" content="Omegga, le terminal order flow des futures du CME (Nasdaq, S&amp;P 500, or) : footprint, DOM, CVD, gros trades, absorption et Delta Clash, sur ton PC avec Quantower et tes données Rithmic. 48 h gratuites sur les formules au mois.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Omegga : l&#x27;order flow, enfin lisible">
-<meta property="og:description" content="Omegga, le terminal order flow des futures du CME (Nasdaq, S&amp;P 500, or) : footprint, DOM, CVD, gros trades, absorption et divergences, sur ton PC avec Quantower et tes données Rithmic. 48 h gratuites sur les formules au mois.">
+<meta property="og:description" content="Omegga, le terminal order flow des futures du CME (Nasdaq, S&amp;P 500, or) : footprint, DOM, CVD, gros trades, absorption et Delta Clash, sur ton PC avec Quantower et tes données Rithmic. 48 h gratuites sur les formules au mois.">
 <meta property="og:image" content="https://azulixnq.github.io/omegga/assets/apercu.webp">
 <meta property="og:url" content="https://azulixnq.github.io/omegga/">
 <link rel="canonical" href="https://azulixnq.github.io/omegga/">
@@ -16,11 +16,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/omegga-32.png">
 <link rel="apple-touch-icon" href="assets/omegga-180.png">
 <link rel="preload" href="assets/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 <script>document.documentElement.classList.add('js'); setTimeout(function () { if (!window.OMG_FX) document.documentElement.classList.remove('js'); }, 4000);</script>
-<script src="assets/flux.js?v=12" defer></script>
-<script src="assets/screen.js?v=12" defer></script>
-<script src="assets/fx.js?v=12" defer></script>
+<script src="assets/flux.js?v=13" defer></script>
+<script src="assets/screen.js?v=13" defer></script>
+<script src="assets/fx.js?v=13" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -28,7 +28,7 @@
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF3D8B"/><stop offset=".5" stop-color="#FF7AB3"/><stop offset="1" stop-color="#F5E6EF"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
+    <a class="brand" href="./" aria-label="Omegga, accueil"><svg viewBox="10 11 44 40" aria-hidden="true"><defs><linearGradient id="omg" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9C88D6"/><stop offset=".5" stop-color="#F4A6C8"/><stop offset="1" stop-color="#FBE6F0"/></linearGradient></defs><path d="M 14.00 47.00 L 21.00 47.00 Q 23.60 47.00 22.59 44.61 L 18.56 35.10 A 14.60 14.60 0 1 1 45.44 35.10 L 41.41 44.61 Q 40.40 47.00 43.00 47.00 L 50.00 47.00" fill="none" stroke="url(#omg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Omegga</a>
     <nav class="nav" aria-label="Menu"><a href="#tour">Le tour</a><a href="#formules">Formules</a><a href="installation.html">Installation</a><a href="questions.html">Questions</a><a href="partenaires.html">Devenir partenaire</a></nav>
     <a class="btn btn-buy btn-sm" href="#formules">Essayer 48 h</a>
   </div>
@@ -69,8 +69,8 @@
         <h2 id="t-film" data-split>Omegga<br>en 80 secondes.</h2>
       </div>
       <div class="film-frame" data-film>
-        <video preload="none" playsinline poster="assets/film.webp?v=12" aria-label="Vidéo de présentation d'Omegga (1 min 20)">
-          <source src="assets/video/presentation.mp4?v=12" type="video/mp4">
+        <video preload="none" playsinline poster="assets/film.webp?v=13" aria-label="Vidéo de présentation d'Omegga (1 min 20)">
+          <source src="assets/video/presentation.mp4?v=13" type="video/mp4">
         </video>
         <button type="button" class="film-play" aria-label="Lire la vidéo de présentation"><span class="ring" data-magnet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="lab">Lire la vidéo<small>1 min 20, avec musique</small></span></button>
       </div>
@@ -85,18 +85,18 @@
       <div class="tour-tabs rv" role="group" aria-label="Choisir un écran d'Omegga"><button type="button" aria-pressed="true">Footprint<i></i></button><button type="button" aria-pressed="false">Niveaux<i></i></button><button type="button" aria-pressed="false">Swing Flow<i></i></button><button type="button" aria-pressed="false">Macro<i></i></button><button type="button" aria-pressed="false">Trading<i></i></button></div>
       <div class="tour-body rv" style="--d:.1s">
         <div class="tour-texts">
-          <article class="on"><h3>Qui agresse, à chaque prix.</h3><p>Les achats et les ventes au marché à chaque prix de la bougie, les déséquilibres, le delta et le CVD. Les gros trades en bulles ; les absorptions et les divergences marquées sur le graphique.</p><p class="tags"><span>Toutes les formules</span><span class="pro">Divergences et absorption : Pro</span></p></article>
+          <article class="on"><h3>Qui agresse, à chaque prix.</h3><p>Les achats et les ventes au marché à chaque prix de la bougie, les déséquilibres, le delta et le CVD. Les gros trades en bulles ; les absorptions et les Delta Clash marqués sur le graphique.</p><p class="tags"><span>Toutes les formules</span><span class="pro">Delta Clash et absorption : Pro</span></p></article>
           <article><h3>Les niveaux qui comptent.</h3><p>VWAP et leurs écarts, profils de volume et TPO, hauts et bas de l'Asie et de Londres, niveaux de la veille. Les zones où le marché réagit, sans rien tracer à la main.</p><p class="tags"><span>Toutes les formules</span></p></article>
           <article><h3>Les jambes du marché.</h3><p>Sommets et creux confirmés, cassures, retracements de Fibonacci, points, durée et CVD de chaque jambe, tracés tout seuls. Une lecture, pas un signal.</p><p class="tags"><span class="max">Max</span></p></article>
           <article><h3>Le contexte avant l'ouverture.</h3><p>Les autres marchés du CME, ce que les futures attendent de la Fed à chaque réunion, les taux américains et le positionnement COT, sur une seule page.</p><p class="tags"><span class="pro">Pro</span></p></article>
           <article><h3>Trader depuis le graphique.</h3><p>Tes ordres sur le graphique ou le DOM, stop et objectifs en ticks, en points ou en dollars. Un compte démo pour t'entraîner, le réel par Quantower quand tu l'actives, et un garde-fou qui te stoppe à ta limite du jour.</p><p class="tags"><span>Toutes les formules</span></p></article>
         </div>
         <figure class="tour-stage">
-          <img src="assets/tour-footprint.webp?v=12" width="2240" height="1260" alt="Le footprint du NQ en 1 minute : volumes vendeurs et acheteurs à chaque prix, delta et volume de chaque bougie, CVD en dessous." class="on">
-          <img src="assets/tour-niveaux.webp?v=12" width="2240" height="1260" alt="Le NQ en 5 minutes avec le VWAP et ses écarts, les hauts et bas de l'Asie et de Londres, les niveaux de la veille et le profil de volume à droite." loading="lazy">
-          <img src="assets/tour-swing.webp?v=12" width="2240" height="1260" alt="Swing Flow sur le NQ en 1 minute : jambes, cassure, retracements de Fibonacci et points de chaque jambe." loading="lazy">
-          <img src="assets/tour-macro.webp?v=12" width="2240" height="1260" alt="La page Macro à gauche (marchés du CME, fourchette de la Fed, probabilités de la prochaine réunion) et le graphique du NQ à droite." loading="lazy">
-          <img src="assets/tour-trading.webp?v=12" width="2240" height="1260" alt="Un ordre démo sur le NQ, avec son stop et son objectif sur le graphique, et le ticket de trading à droite." loading="lazy">
+          <img src="assets/tour-footprint.webp?v=13" width="2240" height="1260" alt="Le footprint du NQ en 1 minute : volumes vendeurs et acheteurs à chaque prix, delta et volume de chaque bougie, CVD en dessous." class="on">
+          <img src="assets/tour-niveaux.webp?v=13" width="2240" height="1260" alt="Le NQ en 5 minutes avec le VWAP et ses écarts, les hauts et bas de l'Asie et de Londres, les niveaux de la veille et le profil de volume à droite." loading="lazy">
+          <img src="assets/tour-swing.webp?v=13" width="2240" height="1260" alt="Swing Flow sur le NQ en 1 minute : jambes, cassure, retracements de Fibonacci et points de chaque jambe." loading="lazy">
+          <img src="assets/tour-macro.webp?v=13" width="2240" height="1260" alt="La page Macro à gauche (marchés du CME, fourchette de la Fed, probabilités de la prochaine réunion) et le graphique du NQ à droite." loading="lazy">
+          <img src="assets/tour-trading.webp?v=13" width="2240" height="1260" alt="Un ordre démo sur le NQ, avec son stop et son objectif sur le graphique, et le ticket de trading à droite." loading="lazy">
           <figcaption class="tour-cap">Captures d'Omegga, données de démonstration</figcaption>
         </figure>
       </div>
@@ -126,7 +126,7 @@
           <p class="trial">48 h gratuites pour essayer</p>
           <a class="btn btn-buy btn-wide" href="https://whop.com/checkout/plan_jzrkJK4KNKwv5/" rel="noopener" data-magnet>Essayer Pro 48 h</a>
           <p class="year">ou <a href="https://whop.com/checkout/plan_JMDmqMUlaQuFO/" rel="noopener">399&nbsp;€ par an</a>, 2 mois offerts</p>
-          <ul><li class="all">Tout Basic</li><li>Divergences et absorption</li><li>Heatmap du carnet et icebergs</li><li>Page Macro : Fed, taux, COT</li><li>LVN, Flow Zones, tes indicateurs</li><li>2 mois d'historique</li></ul>
+          <ul><li class="all">Tout Basic</li><li>Delta Clash et absorption</li><li>Heatmap du carnet et icebergs</li><li>Page Macro : Fed, taux, COT</li><li>LVN, Flow Zones, tes indicateurs</li><li>2 mois d'historique</li></ul>
         </article>
         <article class="plan glass glow" aria-labelledby="p-max">
           <h3 id="p-max">Max</h3>
@@ -135,7 +135,7 @@
           <p class="trial">48 h gratuites pour essayer</p>
           <a class="btn btn-buy btn-wide" href="https://whop.com/checkout/plan_eTq4cgsAyOqK2/" rel="noopener" data-magnet>Essayer Max 48 h</a>
           <p class="year">ou <a href="https://whop.com/checkout/plan_S6znye1goRs4o/" rel="noopener">599&nbsp;€ par an</a>, 2 mois offerts</p>
-          <ul><li class="all">Tout Pro</li><li>Swing Flow et confluences</li><li>Options et gamma du QQQ</li><li>Replay et « Mes stats »</li><li>Jusqu'à 6 mois d'historique</li></ul>
+          <ul><li class="all">Tout Pro</li><li>Swing Flow et Stack Zones</li><li>Options et gamma du QQQ</li><li>Replay et « Mes stats »</li><li>Jusqu'à 6 mois d'historique</li></ul>
         </article>
       </div>
       <div class="under rv">
