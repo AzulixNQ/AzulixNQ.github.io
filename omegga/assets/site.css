@@ -313,3 +313,29 @@ a:hover { text-decoration-color: var(--acc); }
   .ln > span { transform: none; }
   .end .omega path { stroke-dashoffset: 0; }
 }
+
+/* le classement des membres (classement.html, assets/classement.js) */
+.cl { margin-top: 56px; }
+.cl-tabs { display: flex; gap: 4px; padding: 6px; width: max-content; max-width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid var(--hair); background: rgba(10, 10, 12, .5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.cl-tabs button { flex: none; height: 42px; padding: 0 18px; border: 0; border-radius: 11px; background: transparent; color: var(--dim); font: 600 15px var(--font); cursor: pointer; transition: color .2s, background .2s; }
+.cl-tabs button:hover { color: var(--ink); }
+.cl-tabs button[aria-selected="true"] { color: var(--on-buy); background: var(--buy); }
+.cl-box { margin-top: 16px; border-radius: 20px; padding: 8px 10px; min-height: 140px; overflow-x: auto; }
+.cl-msg { margin: 0; padding: 40px 16px; color: var(--dim); text-align: center; }
+.cl-tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cl-tbl th { padding: 12px 14px; color: var(--faint); font-size: 13px; font-weight: 600; text-align: right; border-bottom: 1px solid var(--hair2); white-space: nowrap; }
+.cl-tbl td { padding: 14px; text-align: right; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+.cl-tbl th:nth-child(-n + 2), .cl-tbl td:nth-child(-n + 2) { text-align: left; }
+.cl-tbl tr:last-child td { border-bottom: 0; }
+.cl-tbl .rk { width: 52px; color: var(--dim); font-weight: 650; }
+.cl-tbl .ps { font-weight: 650; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
+.cl-tbl .pc { font-size: 1.15em; font-weight: 720; }
+.cl-tbl .up { color: var(--acc); } .cl-tbl .dn { color: #A99BD8; }
+.cl-tbl tr.t1 .rk, .cl-tbl tr.t1 .ps { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cl-tbl tr.t2 .rk, .cl-tbl tr.t3 .rk { color: var(--ink); }
+.cl-note { margin: 14px 4px 0; color: var(--faint); font-size: 14px; }
+@media (max-width: 680px) {
+  .cl-tbl .hide-s { display: none; }
+  .cl-tbl th, .cl-tbl td { padding: 12px 8px; }
+  .cl-tbl .rk { width: 34px; }
+}
