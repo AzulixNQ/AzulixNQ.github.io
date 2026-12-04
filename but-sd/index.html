@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Après un BUT Science des données</title>
+<meta name="description" content="Les métiers, les poursuites d'études, l'alternance et le calendrier pour entrer en BUT Science des données, vus depuis Strasbourg.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Après un BUT Science des données">
+<meta property="og:description" content="Métiers, poursuites d'études, alternance et calendrier Parcoursup 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F9; --panel:#FFFFFF; --ink:#172033; --muted:#58627A; --line:#D7DDE8;
+  --blue:#2B59C3; --blue-soft:#E3EAFB;
+  --ems:#0E8577; --ems-soft:#DDF2EE;
+  --vcod:#6A47C6; --vcod-soft:#ECE6FA;
+  --gold:#9A6A00; --gold-soft:#FBF0D6;
+  --focus:#2B59C3;
+  --head:"Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1420; --panel:#171E2D; --ink:#E7ECF5; --muted:#A3ADC2; --line:#2B3448;
+    --blue:#7EA2F5; --blue-soft:#1C2A4A;
+    --ems:#4CC7B6; --ems-soft:#123632;
+    --vcod:#AE95F0; --vcod-soft:#2A2148;
+    --gold:#E6B54A; --gold-soft:#3A2E12;
+    --focus:#7EA2F5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1420; --panel:#171E2D; --ink:#E7ECF5; --muted:#A3ADC2; --line:#2B3448;
+  --blue:#7EA2F5; --blue-soft:#1C2A4A;
+  --ems:#4CC7B6; --ems-soft:#123632;
+  --vcod:#AE95F0; --vcod-soft:#2A2148;
+  --gold:#E6B54A; --gold-soft:#3A2E12;
+  --focus:#7EA2F5;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+@media (min-width: 900px) and (min-height: 640px){ html{scroll-snap-type:y proximity} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--paper); color:var(--ink); font:18px/1.6 var(--body)}
+a{color:var(--blue); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:4px}
+h1,h2,h3{font-family:var(--head); line-height:1.1; margin:0; letter-spacing:-.015em}
+h2{font-size:clamp(30px, 4.2vw, 50px); font-weight:800; max-width:22ch; text-wrap:balance}
+h3{font-size:22px; font-weight:700}
+p{margin:0}
+.lede{font-size:20px; color:var(--muted); max-width:60ch; margin-top:14px}
+
+/* Sections = diapositives */
+.slide{min-height:100vh; padding:88px 24px 72px; display:flex; align-items:center; scroll-snap-align:start; border-top:1px solid var(--line)}
+.slide:first-of-type{border-top:0}
+.wrap{width:100%; max-width:1120px; margin:0 auto}
+@media (max-width: 640px){ .slide{min-height:auto; padding:64px 16px 56px} body{font-size:17px} .lede{font-size:18px} }
+
+/* Accueil */
+.hero{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+.hero h1{font-size:clamp(42px, 6.4vw, 84px); font-weight:800; letter-spacing:-.03em; max-width:11ch}
+.hero .lede{font-size:21px}
+.who{margin-top:28px; color:var(--muted); font-size:16px}
+.hint{margin-top:22px; font-size:15px; color:var(--muted)}
+kbd{font:600 13px/1 var(--head); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:3px 6px; background:var(--panel); color:var(--ink)}
+@media (max-width: 900px){ .hero{grid-template-columns:1fr; gap:28px} .hint{display:none} }
+
+/* Schéma du parcours */
+.path svg{width:100%; height:auto; display:block}
+.path .node rect{fill:var(--panel); stroke:var(--line); stroke-width:1.5}
+.path .node text{font:700 15px var(--head); fill:var(--ink)}
+.path .node .sub{font:400 13px var(--body); fill:var(--muted)}
+.path .node.ems rect{fill:var(--ems-soft); stroke:var(--ems)}
+.path .node.vcod rect{fill:var(--vcod-soft); stroke:var(--vcod)}
+.path .node.out rect{fill:var(--blue-soft); stroke:var(--blue)}
+.path .link{fill:none; stroke:var(--muted); stroke-width:2; opacity:.55}
+.path .link.ems{stroke:var(--ems); opacity:.9}
+.path .link.vcod{stroke:var(--vcod); opacity:.9}
+.path .alt{fill:none; stroke:var(--gold); stroke-width:2; stroke-dasharray:5 6}
+.path .alt-t{font:700 13px var(--head); fill:var(--gold)}
+@media (prefers-reduced-motion: no-preference){
+  .js .path .link, .js .path .alt-line{stroke-dasharray:1; stroke-dashoffset:1; animation:draw .9s ease forwards}
+  .js .path .node, .js .path .alt-t{opacity:0; animation:show .45s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes show{to{opacity:1}}
+}
+
+/* La formation en bref */
+.facts{display:grid; grid-template-columns:repeat(3, 1fr); gap:0; margin-top:36px; border-top:2px solid var(--ink)}
+.fact{padding:20px 22px 22px 0; border-bottom:1px solid var(--line)}
+.fact + .fact{padding-left:22px; border-left:1px solid var(--line)}
+.fact:nth-child(3n+1){padding-left:0; border-left:0}
+.fact dt{font:700 15px var(--head); color:var(--muted)}
+.fact dd{margin:6px 0 0; font-size:17px}
+.fact dd b{font-family:var(--head); font-size:28px; display:block; line-height:1.15; margin-bottom:4px}
+@media (max-width: 900px){ .facts{grid-template-columns:1fr 1fr} .fact:nth-child(3n+1){padding-left:22px; border-left:1px solid var(--line)} .fact:nth-child(2n+1){padding-left:0; border-left:0} }
+@media (max-width: 560px){ .facts{grid-template-columns:1fr} .fact, .fact + .fact{padding-left:0; border-left:0} }
+.skills{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.chip{font:700 14px var(--head); padding:4px 10px; border-radius:999px; background:var(--blue-soft); color:var(--ink)}
+.chip.ems{background:var(--ems-soft)} .chip.vcod{background:var(--vcod-soft)}
+
+/* Deux parcours */
+.tracks{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:36px}
+.track{padding:26px 26px 24px; border-radius:14px; background:var(--panel); border:1px solid var(--line); border-top:6px solid var(--c)}
+.track.ems{--c:var(--ems)} .track.vcod{--c:var(--vcod)}
+.track .tag{font:800 15px var(--head); color:var(--c)}
+.track h3{margin-top:4px; font-size:25px}
+.track p{margin-top:12px}
+.track ul{margin:14px 0 0; padding-left:20px}
+.track li{margin:3px 0}
+.track .k{margin-top:16px; font-size:15px; color:var(--muted)}
+@media (max-width: 800px){ .tracks{grid-template-columns:1fr} }
+
+/* Tableaux */
+.tablewrap{margin-top:30px; overflow-x:auto; -webkit-overflow-scrolling:touch}
+table{width:100%; border-collapse:collapse; min-width:620px}
+th, td{text-align:left; padding:11px 16px 11px 0; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{font:700 15px var(--head); color:var(--muted); border-bottom:2px solid var(--ink)}
+td:first-child{font:700 18px var(--head); white-space:nowrap}
+td.par{white-space:nowrap}
+td.pay{white-space:nowrap; font-family:var(--head); font-weight:700}
+td.pay.none{font-family:var(--body); font-weight:400; color:var(--muted)}
+@media (max-width: 640px){
+  table.jobs{min-width:0}
+  table.jobs thead{display:none}
+  table.jobs tr{display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:14px 0; border-bottom:1px solid var(--line)}
+  table.jobs td{border:0; padding:0}
+  table.jobs td:first-child{white-space:normal; font-size:18px}
+  table.jobs td.pay{grid-column:2; grid-row:1; text-align:right}
+  table.jobs td:nth-child(2){grid-column:1 / -1; font-size:16px}
+  table.jobs td.par{grid-column:1 / -1; font-size:14px; color:var(--muted)}
+  table.jobs tbody tr:first-child{border-top:2px solid var(--ink)}
+  .pay-table{min-width:0}
+  .pay-table th, .pay-table td{font-size:15px; padding-right:10px}
+}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:1px}
+.dot.ems{background:var(--ems)} .dot.vcod{background:var(--vcod)}
+.note{margin-top:14px; font-size:15px; color:var(--muted); max-width:75ch}
+
+/* Secteurs */
+.sectors{display:grid; grid-template-columns:repeat(4, 1fr); gap:0; margin-top:34px; border-top:2px solid var(--ink)}
+.sector{padding:18px 18px 18px 0; border-bottom:1px solid var(--line)}
+.sector h3{font-size:19px}
+.sector p{font-size:16px; color:var(--muted); margin-top:4px}
+@media (max-width: 900px){ .sectors{grid-template-columns:1fr 1fr} }
+@media (max-width: 520px){ .sectors{grid-template-columns:1fr} }
+
+/* Bac+5 */
+.split{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; margin-top:34px; align-items:start}
+.list{margin:0; padding:0; list-style:none; border-top:2px solid var(--ink)}
+.list li{padding:15px 0; border-bottom:1px solid var(--line)}
+.list li b{font-family:var(--head); font-size:19px; display:block}
+.list li span{color:var(--muted); font-size:16px}
+.aside{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px}
+.aside h3{font-size:20px}
+.aside .big{font:800 54px/1 var(--head); color:var(--blue); margin:14px 0 6px; letter-spacing:-.02em}
+.aside p{font-size:16px; color:var(--muted)}
+.aside hr{border:0; border-top:1px solid var(--line); margin:20px 0}
+@media (max-width: 860px){ .split{grid-template-columns:1fr} }
+
+/* Alternance */
+.pay-table td:first-child{white-space:normal}
+.pay-table td{font-family:var(--head); font-weight:700}
+.pay-table td:first-child{font-weight:700}
+.where-alt{margin-top:22px; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px}
+.where-alt div{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+.where-alt b{font-family:var(--head); display:block; font-size:18px}
+.where-alt span{font-size:15px; color:var(--muted)}
+@media (max-width: 860px){ .where-alt{grid-template-columns:1fr 1fr} }
+
+/* Carte des IUT */
+.mapgrid{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:32px; align-items:start}
+.near{display:grid; gap:16px}
+.campus{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; border-left:6px solid var(--blue)}
+.campus h3{font-size:24px}
+.campus .where{color:var(--muted); font-size:15px; margin-top:2px}
+.campus ul{margin:12px 0 0; padding-left:20px}
+.campus li{margin:2px 0}
+.others{font-size:17px; line-height:1.9}
+.others h3{margin-bottom:8px}
+.local{margin-top:26px; padding-top:20px; border-top:1px solid var(--line)}
+.local p + p{margin-top:10px}
+@media (max-width: 860px){ .mapgrid{grid-template-columns:1fr} }
+
+/* Calendrier */
+.timeline{list-style:none; margin:36px 0 0; padding:0; display:grid; grid-template-columns:repeat(5, 1fr); gap:0; counter-reset:t}
+.timeline li{position:relative; padding:28px 18px 0 0; border-top:3px solid var(--line)}
+.timeline li::before{content:""; position:absolute; top:-9px; left:0; width:15px; height:15px; border-radius:50%; background:var(--paper); border:3px solid var(--blue)}
+.timeline li.key{border-top-color:var(--blue)}
+.timeline li.key::before{background:var(--blue)}
+.timeline .when{font:800 21px/1.15 var(--head)}
+.timeline p{margin-top:8px; font-size:16px; color:var(--muted)}
+@media (max-width: 900px){
+  .timeline{grid-template-columns:1fr; gap:0}
+  .timeline li{border-top:0; border-left:3px solid var(--line); padding:0 0 26px 26px}
+  .timeline li.key{border-left-color:var(--blue)}
+  .timeline li::before{top:2px; left:-9px}
+}
+
+/* Mon profil */
+.me{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:32px}
+.me h3{margin-bottom:12px}
+.checks{list-style:none; margin:0; padding:0}
+.checks li{padding:12px 0 12px 34px; border-bottom:1px solid var(--line); position:relative}
+.checks li::before{content:""; position:absolute; left:4px; top:17px; width:16px; height:16px; border:2px solid var(--blue); border-radius:4px}
+.checks.done li::before{background:var(--blue); box-shadow:inset 0 0 0 3px var(--panel)}
+@media (max-width: 860px){ .me{grid-template-columns:1fr} }
+
+/* Sources */
+.sources ol{margin:24px 0 0; padding-left:22px; columns:2; column-gap:40px; font-size:16px}
+.sources li{margin:0 0 10px; break-inside:avoid}
+@media (max-width: 760px){ .sources ol{columns:1} }
+footer{padding:28px 24px 40px; text-align:center; color:var(--muted); font-size:14px; border-top:1px solid var(--line)}
+
+/* Navigation de présentation */
+.rail{position:fixed; right:18px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; z-index:5}
+.rail a{width:12px; height:12px; border-radius:50%; border:2px solid var(--muted); display:block; position:relative}
+.rail a[aria-current="true"]{background:var(--blue); border-color:var(--blue)}
+.rail a span{position:absolute; right:22px; top:50%; transform:translateY(-50%); white-space:nowrap; font:700 13px var(--head); background:var(--ink); color:var(--paper); padding:4px 8px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s}
+.rail a:hover span, .rail a:focus-visible span{opacity:1}
+.tools{position:fixed; top:14px; right:14px; display:flex; gap:8px; z-index:6}
+.tools button{font:700 14px var(--head); color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer}
+.tools button:hover{border-color:var(--muted)}
+@media (max-width: 900px){ .rail{display:none} .tools .fs{display:none} }
+@media print{ .rail,.tools{display:none} .slide{min-height:auto; break-inside:avoid; padding:28px 0} body{font-size:13px} }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="tools">
+  <button type="button" class="theme" aria-label="Changer de thème (clair ou sombre)">Thème</button>
+  <button type="button" class="fs">Plein écran</button>
+</div>
+<nav class="rail" aria-label="Parties de la présentation"></nav>
+
+<main>
+
+<section class="slide" id="accueil" data-titre="Accueil">
+  <div class="wrap hero">
+    <div>
+      <h1>Après un BUT Science des données</h1>
+      <p class="lede">Les métiers qu'on peut faire, les études qu'on peut continuer, l'alternance et le calendrier pour y entrer, vus depuis Strasbourg.</p>
+      <p class="who">Préparé par Louis pour son rendez-vous à la Mission locale, le 4 décembre 2026.</p>
+      <p class="hint">Flèches <kbd>←</kbd> <kbd>→</kbd> ou <kbd>Espace</kbd> pour passer d'une partie à l'autre.</p>
+    </div>
+    <figure class="path" aria-label="Schéma : du bac au BUT, puis emploi ou poursuite d'études" style="margin:0">
+      <svg viewBox="0 0 520 470" role="img">
+        <title>Du bac à l'emploi ou au bac+5</title>
+        <!-- liens -->
+        <path class="link" pathLength="1" d="M260 66 V112" style="animation-delay:.25s"/>
+        <path class="link ems" pathLength="1" d="M230 166 C 230 196, 135 196, 135 222" style="animation-delay:.7s"/>
+        <path class="link vcod" pathLength="1" d="M290 166 C 290 196, 385 196, 385 222" style="animation-delay:.7s"/>
+        <path class="link ems" pathLength="1" d="M120 290 C 120 335, 130 345, 130 378" style="animation-delay:1.3s"/>
+        <path class="link ems" pathLength="1" d="M150 290 C 150 345, 380 330, 380 378" style="animation-delay:1.4s"/>
+        <path class="link vcod" pathLength="1" d="M370 290 C 370 345, 140 330, 140 378" style="animation-delay:1.4s"/>
+        <path class="link vcod" pathLength="1" d="M400 290 C 400 335, 390 345, 390 378" style="animation-delay:1.3s"/>
+        <!-- alternance -->
+        <path class="alt alt-line" pathLength="1" d="M506 222 V 290" style="animation-delay:1.9s"/>
+        <text class="alt-t" x="500" y="262" text-anchor="end" transform="rotate(-90 500 262)" style="animation-delay:2s">alternance possible</text>
+        <!-- noeuds -->
+        <g class="node" style="animation-delay:0s"><rect x="190" y="14" width="140" height="52" rx="10"/><text x="260" y="45" text-anchor="middle">Bac</text></g>
+        <g class="node" style="animation-delay:.45s"><rect x="150" y="112" width="220" height="54" rx="10"/><text x="260" y="136" text-anchor="middle">BUT 1</text><text class="sub" x="260" y="155" text-anchor="middle">tronc commun</text></g>
+        <g class="node ems" style="animation-delay:1s"><rect x="30" y="222" width="210" height="68" rx="10"/><text x="135" y="249" text-anchor="middle">Parcours EMS</text><text class="sub" x="135" y="270" text-anchor="middle">statistique et modèles</text></g>
+        <g class="node vcod" style="animation-delay:1s"><rect x="280" y="222" width="210" height="68" rx="10"/><text x="385" y="249" text-anchor="middle">Parcours VCOD</text><text class="sub" x="385" y="270" text-anchor="middle">outils décisionnels</text></g>
+        <g class="node out" style="animation-delay:1.7s"><rect x="30" y="378" width="210" height="72" rx="10"/><text x="135" y="406" text-anchor="middle">Travailler</text><text class="sub" x="135" y="428" text-anchor="middle">dès bac+3</text></g>
+        <g class="node out" style="animation-delay:1.7s"><rect x="280" y="378" width="210" height="72" rx="10"/><text x="385" y="406" text-anchor="middle">Continuer</text><text class="sub" x="385" y="428" text-anchor="middle">master ou école, bac+5</text></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="formation" data-titre="La formation">
+  <div class="wrap">
+    <h2>La formation en bref</h2>
+    <p class="lede">Un diplôme national préparé en IUT. On y apprend à récupérer des données, à les nettoyer, à les analyser avec la statistique et l'informatique, puis à présenter les résultats pour aider à prendre des décisions.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Durée et niveau</dt><dd><b>3 ans, bac+3</b>Grade de licence, 180 crédits, 6 semestres.</dd></div>
+      <div class="fact"><dt>Admission</dt><dd><b>Sur dossier</b>Bac général ou technologique (STMG, STI2D…) via Parcoursup. De bonnes bases en maths sont attendues.</dd></div>
+      <div class="fact"><dt>Stages</dt><dd><b>22 à 26 semaines</b>Sur les 3 ans. À Metz : 10 semaines en 2e année et 16 en 3e.</dd></div>
+      <div class="fact"><dt>Matières principales</dt><dd>Statistique, programmation, bases de données, visualisation des données, anglais, communication.</dd></div>
+      <div class="fact"><dt>Projets</dt><dd>Des SAÉ, projets proches de vraies missions d'entreprise. Exemple ONISEP : un tableau de bord pour un organisme qui surveille la qualité de l'air.</dd></div>
+      <div class="fact"><dt>Les 4 compétences du diplôme</dt><dd>
+        <div class="skills"><span class="chip">Traiter</span><span class="chip">Analyser</span><span class="chip">Valoriser</span><span class="chip ems">Modéliser (EMS)</span><span class="chip vcod">Développer (VCOD)</span></div>
+      </dd></div>
+    </dl>
+    <p class="note">On peut aussi entrer directement en 2e année avec un bac+1, ou en 3e année avec un bac+2, sur dossier (exemple de l'IUT de Metz).</p>
+  </div>
+</section>
+
+<section class="slide" id="parcours" data-titre="Les deux parcours">
+  <div class="wrap">
+    <h2>Deux parcours à choisir en 2e année</h2>
+    <p class="lede">La 1re année est commune. Ensuite, on se spécialise. Les métiers listés sont ceux du programme national du diplôme.</p>
+    <div class="tracks">
+      <article class="track ems">
+        <div class="tag">Parcours EMS</div>
+        <h3>Exploration et modélisation statistique</h3>
+        <p>Recueillir, traiter et analyser les données, faire des prévisions avec des modèles statistiques et du machine learning.</p>
+        <ul>
+          <li>Chargé d'études statistiques</li>
+          <li>Statisticien</li>
+          <li>Data analyst, data scientist</li>
+          <li>Développeur statistique</li>
+          <li>Chargé d'étude marketing</li>
+          <li>Chargé d'analyse et de reporting</li>
+          <li>Analyste big data</li>
+        </ul>
+        <p class="k">Pour qui aime les maths, les probabilités et chercher ce que disent les chiffres.</p>
+      </article>
+      <article class="track vcod">
+        <div class="tag">Parcours VCOD</div>
+        <h3>Visualisation, conception d'outils décisionnels</h3>
+        <p>Construire les outils qui servent à décider : bases et entrepôts de données, automatisation, tableaux de bord et reporting.</p>
+        <ul>
+          <li>Data analyst</li>
+          <li>Développeur décisionnel (BI)</li>
+          <li>Chargé d'analyse et de reporting</li>
+          <li>Data manager</li>
+          <li>Chargé de projet décisionnel</li>
+          <li>Développeur big data</li>
+        </ul>
+        <p class="k">Pour qui aime programmer et fabriquer des outils que d'autres utilisent.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="metiers" data-titre="Travailler à bac+3">
+  <div class="wrap">
+    <h2>Travailler dès la fin du BUT</h2>
+    <p class="lede">Le BUT est fait pour pouvoir travailler directement après les 3 ans. Salaires de départ indiqués par l'ONISEP, en brut par mois.</p>
+    <div class="tablewrap">
+      <table class="jobs">
+        <thead><tr><th>Métier</th><th>Ce que fait la personne</th><th>Parcours</th><th>Salaire de départ</th></tr></thead>
+        <tbody>
+          <tr><td>Data analyst</td><td>Prépare les données, crée des tableaux de bord et des modèles pour aider l'entreprise à décider.</td><td class="par"><span class="dot ems"></span><span class="dot vcod"></span>les deux</td><td class="pay">dès 2 900 €</td></tr>
+          <tr><td>Data manager</td><td>Collecte et organise les données de l'entreprise, veille à leur qualité et à leur sécurité.</td><td class="par"><span class="dot vcod"></span>VCOD</td><td class="pay">dès 2 900 €</td></tr>
+          <tr><td>Statisticien</td><td>Mène des enquêtes ou des contrôles, analyse les chiffres et en fait une synthèse claire.</td><td class="par"><span class="dot ems"></span>EMS</td><td class="pay">1 890 à 2 500 €</td></tr>
+          <tr><td>Chargé d'études statistiques</td><td>Réalise des études chiffrées (marketing, santé, sondages) et présente les résultats.</td><td class="par"><span class="dot ems"></span>EMS</td><td class="pay none">non indiqué</td></tr>
+          <tr><td>Développeur décisionnel (BI)</td><td>Construit les entrepôts de données et les outils de reporting utilisés par les équipes.</td><td class="par"><span class="dot vcod"></span>VCOD</td><td class="pay none">non indiqué</td></tr>
+          <tr><td>Chargé d'analyse et de reporting</td><td>Suit les indicateurs de l'activité et produit des rapports réguliers.</td><td class="par"><span class="dot ems"></span><span class="dot vcod"></span>les deux</td><td class="pay none">non indiqué</td></tr>
+          <tr><td>Développeur ou analyste big data</td><td>Travaille sur de très gros volumes de données.</td><td class="par"><span class="dot ems"></span><span class="dot vcod"></span>les deux</td><td class="pay none">non indiqué</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Les salaires varient selon la ville, l'entreprise et le statut. Pour le data manager, l'ONISEP précise que les recruteurs préfèrent souvent un bac+5.</p>
+  </div>
+</section>
+
+<section class="slide" id="secteurs" data-titre="Les secteurs">
+  <div class="wrap">
+    <h2>Presque tous les secteurs ont besoin de données</h2>
+    <p class="lede">Les diplômés travaillent dans des entreprises, des administrations et des associations. Quelques exemples cités par l'ONISEP, le programme du diplôme et l'Université de Lorraine :</p>
+    <div class="sectors">
+      <div class="sector"><h3>Banque</h3><p>Risques, clients, fraude.</p></div>
+      <div class="sector"><h3>Assurance</h3><p>Calcul des risques, actuariat.</p></div>
+      <div class="sector"><h3>Santé</h3><p>Biostatistique, essais cliniques.</p></div>
+      <div class="sector"><h3>Marketing</h3><p>Études de clientèle, sondages.</p></div>
+      <div class="sector"><h3>Commerce et e-commerce</h3><p>Ventes, stocks, prix.</p></div>
+      <div class="sector"><h3>Industrie</h3><p>Qualité, production (chimie, automobile, agroalimentaire, cosmétiques).</p></div>
+      <div class="sector"><h3>Administrations</h3><p>Statistiques publiques, collectivités, souvent par concours.</p></div>
+      <div class="sector"><h3>Études et sondages</h3><p>Socio-démographie, statistique spatiale.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="bac5" data-titre="Continuer à bac+5">
+  <div class="wrap">
+    <h2>Continuer jusqu'à bac+5</h2>
+    <p class="lede">Beaucoup de diplômés continuent, sur dossier, parfois avec un entretien ou un concours. Cela ouvre des postes plus qualifiés.</p>
+    <div class="split">
+      <ul class="list">
+        <li><b>Master à l'université</b><span>Statistique, mathématiques appliquées, science des données, économétrie, actuariat, informatique décisionnelle, MIASHS (maths et informatique appliquées aux sciences humaines).</span></li>
+        <li><b>École d'ingénieurs</b><span>Par exemple l'ENSAE (économie et statistique) ou Polytech (maths appliquées).</span></li>
+        <li><b>Institut de statistique</b><span>Diplôme de statisticien, mention actuariat (métiers de l'assurance).</span></li>
+        <li><b>École de commerce</b><span>Masters orientés marketing et données.</span></li>
+        <li><b>Concours de la fonction publique</b><span>Pour les statistiques publiques et les administrations.</span></li>
+        <li><b>À Strasbourg</b><span>Master Mathématiques et applications, parcours Statistique (Université de Strasbourg) : R, SAS, Python, SQL, machine learning. Il demande une licence de maths ou un diplôme équivalent : à vérifier si le BUT est accepté.</span></li>
+      </ul>
+      <aside class="aside">
+        <h3>Métier type après un bac+5</h3>
+        <div class="big">dès 3 100 €</div>
+        <p>brut par mois pour un data scientist débutant (ONISEP). Autres débouchés : actuaire, biostatisticien, ingénieur data.</p>
+        <hr>
+        <h3>Combien continuent ?</h3>
+        <div class="big">8 sur 10</div>
+        <p>À l'université Gustave Eiffel, plus de 80 % des diplômés de BUT de la promotion 2024 ont continué leurs études (toutes spécialités confondues).</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="alternance" data-titre="L'alternance">
+  <div class="wrap">
+    <h2>L'alternance : étudier en étant payé</h2>
+    <p class="lede">En contrat d'apprentissage, on partage son temps entre l'IUT et une entreprise. L'entreprise (via son OPCO) paie la formation, l'apprenti ne paie rien, et il reçoit un salaire.</p>
+    <div class="tablewrap">
+      <table class="pay-table">
+        <thead><tr><th>Salaire minimum brut par mois en 2026</th><th>1re année de contrat</th><th>2e année</th><th>3e année</th></tr></thead>
+        <tbody>
+          <tr><td>De 18 à 20 ans</td><td>783,90 €</td><td>929,75 €</td><td>1 221,43 €</td></tr>
+          <tr><td>De 21 à 25 ans</td><td>966,21 €</td><td>1 112,05 €</td><td>1 421,97 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Pourcentages du SMIC (1 823,03 € brut au 1er janvier 2026) fixés par la loi. Ce sont des minimums : une entreprise peut payer plus.</p>
+    <div class="where-alt">
+      <div><b>Dole</b><span>dès la 2e année (VCOD)</span></div>
+      <div><b>Lyon (Bron)</b><span>dès la 2e année</span></div>
+      <div><b>Lille (Roubaix)</b><span>dès la 2e année</span></div>
+      <div><b>Metz</b><span>en 3e année (EMS)</span></div>
+    </div>
+    <p class="note">Exemple de rythme à Roubaix : en 2e année, lundi, mardi et un mercredi sur deux à l'IUT, le reste en entreprise. C'est à l'étudiant de trouver l'entreprise qui signe le contrat.</p>
+  </div>
+</section>
+
+<section class="slide" id="ou" data-titre="Où le faire">
+  <div class="wrap">
+    <h2>Où le préparer en partant de Strasbourg</h2>
+    <p class="lede">Aucun IUT d'Alsace ne propose ce BUT dans les listes de l'ONISEP. Les plus proches sont en Lorraine et en Franche-Comté.</p>
+    <div class="mapgrid">
+      <div class="near">
+        <article class="campus">
+          <h3>Metz</h3>
+          <p class="where">IUT de Metz, Université de Lorraine, campus du Saulcy</p>
+          <ul>
+            <li>Les deux parcours : EMS et VCOD</li>
+            <li>Stage de 10 semaines en 2e année et 16 en 3e</li>
+            <li>Alternance possible en 3e année (EMS)</li>
+          </ul>
+        </article>
+        <article class="campus">
+          <h3>Dole</h3>
+          <p class="where">IUT de Besançon-Vesoul, site de Dole (Jura)</p>
+          <ul>
+            <li>Parcours VCOD</li>
+            <li>Alternance possible dès la 2e année</li>
+            <li>Sinon, stage de 22 à 26 semaines</li>
+          </ul>
+        </article>
+      </div>
+      <div class="others">
+        <h3>Les autres IUT en France</h3>
+        <p>Lyon (Bron), Grenoble, Paris, Villetaneuse, Roubaix, Vannes, Niort, Lisieux, Pau, Avignon, Carcassonne, Aurillac, Sophia-Antipolis.</p>
+        <div class="local">
+          <h3>Et à Strasbourg même ?</h3>
+          <p>Le BUT Informatique de l'IUT Robert Schuman (Illkirch) est plus tourné vers le développement d'applications, avec une 3e année en alternance.</p>
+          <p>Après un bac+3, le master Statistique de l'Université de Strasbourg permet de rester sur place pour le bac+5.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="calendrier" data-titre="Calendrier">
+  <div class="wrap">
+    <h2>Le calendrier pour entrer à la rentrée 2027</h2>
+    <p class="lede">Tout passe par Parcoursup. Dates officielles publiées par l'ONISEP.</p>
+    <ol class="timeline">
+      <li><div class="when">17 décembre 2026</div><p>Les formations 2027 sont en ligne sur Parcoursup : on peut comparer les IUT.</p></li>
+      <li class="key"><div class="when">18 janvier → 11 mars 2027</div><p>Inscription et vœux, jusqu'à 10.</p></li>
+      <li class="key"><div class="when">1er avril 2027</div><p>Dernier jour pour compléter le dossier et confirmer ses vœux.</p></li>
+      <li class="key"><div class="when">À partir du 1er juin 2027</div><p>Les réponses des formations arrivent.</p></li>
+      <li><div class="when">10 juin → 7 septembre</div><p>Phase complémentaire pour les places encore libres.</p></li>
+    </ol>
+    <p class="note">Les IUT organisent aussi des journées portes ouvertes, souvent en hiver : les dates sont sur leur site.</p>
+  </div>
+</section>
+
+<section class="slide" id="moi" data-titre="Mon profil">
+  <div class="wrap">
+    <h2>Ce qui me rapproche déjà de ce domaine</h2>
+    <div class="me">
+      <div>
+        <h3>Ce que je fais déjà</h3>
+        <ul class="checks done">
+          <li>Je développe Omegga, un logiciel d'analyse des marchés financiers : il reçoit des données en temps réel, calcule des statistiques et les affiche en graphiques et en tableaux de bord.</li>
+          <li>J'ai créé ma micro-entreprise en novembre 2026 (montage vidéo, sites internet).</li>
+          <li>Je travaille tous les jours avec des chiffres, des graphiques et des outils informatiques.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Prochaines étapes possibles</h3>
+        <ul class="checks">
+          <li>Comparer Metz et Dole sur Parcoursup dès le 17 décembre.</li>
+          <li>Aller à une journée portes ouvertes.</li>
+          <li>Voir si je peux entrer directement en 2e année.</li>
+          <li>Chercher une entreprise pour l'alternance, avec l'aide de la Mission locale.</li>
+          <li>Regarder les aides pour le logement et les études si je pars à Metz ou à Dole.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide sources" id="sources" data-titre="Sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://cache.media.education.gouv.fr/file/10/52/5/ensup971_annexe3_1429525.pdf">Programme national du BUT Science des données</a>, ministère de l'Enseignement supérieur</li>
+      <li><a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-science-des-donnees-parcours-exploration-et-modelisation-statistique">BUT SD, parcours EMS</a>, ONISEP</li>
+      <li><a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/but-science-des-donnees-parcours-visualisation-conception-d-outils-decisionnels">BUT SD, parcours VCOD</a>, ONISEP</li>
+      <li><a href="https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/ma-premiere-annee-en/ma-premiere-annee-en-but/but-science-des-donnees">Ma 1re année en BUT Science des données</a>, ONISEP</li>
+      <li><a href="https://www.onisep.fr/ressources/univers-metier/metiers/data-analyst">Data analyst</a>, <a href="https://www.onisep.fr/ressources/univers-metier/metiers/data-manager-gestionnaire-des-donnees">data manager</a>, <a href="https://www.onisep.fr/ressources/univers-metier/metiers/statisticien-statisticienne">statisticien</a>, <a href="https://www.onisep.fr/ressources/univers-metier/metiers/data-scientist-expert-en-megadonnees">data scientist</a>, fiches métiers ONISEP</li>
+      <li><a href="https://iut-metz.univ-lorraine.fr/sites/default/files/2024-11/Flyer%20du%20BUT1%20au%20BUT3%20au%20d%C3%A9partementSD.pdf">BUT SD à l'IUT de Metz</a>, Université de Lorraine</li>
+      <li><a href="https://www.univ-lorraine.fr/orientation-insertion-professionnelle/wp-content/uploads/sites/7/2025/10/but-s-sd-num-26.pdf">Fiche débouchés du BUT SD</a>, Université de Lorraine</li>
+      <li><a href="https://formations.univ-fcomte.fr/plugins/odf-web/odf/_content/program-but-science-des-donnees-fr/BUT%20Science%20des%20donn%C3%A9es.pdf">BUT SD à Dole</a>, IUT de Besançon-Vesoul</li>
+      <li><a href="https://iut.univ-lyon2.fr/medias/fichier/catalogue-formations-2026-sd_1764081918797-pdf">BUT SD à l'IUT Lumière Lyon 2</a></li>
+      <li><a href="https://iut.univ-lille.fr/fileiut/user_upload/Alternance/Plaquette_Apprentissage_SD_2025.pdf">Apprentissage en BUT SD</a>, IUT de Lille</li>
+      <li><a href="https://mathinfo.unistra.fr/websites/math-info/math-info/doc_mathematiques/2025_Plaquette_Masters_Maths.pdf">Masters de mathématiques</a>, Université de Strasbourg</li>
+      <li><a href="https://iutrs.unistra.fr/websites/iutrs/documents/2_Formations/Plaquettes_formations/plaquette2026_IUTRS_BUT-INFORMATIQUE_page_page.pdf">BUT Informatique</a>, IUT Robert Schuman</li>
+      <li><a href="https://ofipe.univ-gustave-eiffel.fr/fileadmin/contributeurs/OFIPE/OE/OE_Parcours_apres_BUT_2024.pdf">Parcours après le BUT, promotion 2024</a>, université Gustave Eiffel</li>
+      <li><a href="https://www.futura-sciences.com/formation/questions-reponses/formation-alternance-montant-exact-salaire-brut-mensuel-alternant-2026-selon-son-age-24938/">Salaire des apprentis en 2026</a>, Futura</li>
+      <li><a href="https://www.onisep.fr/orientation/l-enseignement-superieur/parcoursup-2027/parcoursup-2027-calendrier-et-etapes-de-la-procedure">Parcoursup 2027 : calendrier</a>, ONISEP</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<footer>Mis à jour le 4 décembre 2026. À vérifier sur Parcoursup et sur le site de chaque IUT avant de candidater.</footer>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var rail = document.querySelector('.rail');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach(function(s){
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.setAttribute('aria-label', s.dataset.titre);
+    var t = document.createElement('span'); t.textContent = s.dataset.titre; a.appendChild(t);
+    rail.appendChild(a);
+  });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  function current(){
+    var mid = window.innerHeight * 0.4, best = 0;
+    slides.forEach(function(s, i){ if (s.getBoundingClientRect().top <= mid) best = i; });
+    return best;
+  }
+  function mark(){
+    var c = current();
+    dots.forEach(function(d, i){ d.setAttribute('aria-current', i === c ? 'true' : 'false'); });
+  }
+  function go(i){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'button' && (e.key === ' ' || e.key === 'Enter')) return;
+    var c = current();
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(e.key) > -1 && !e.shiftKey){ e.preventDefault(); go(c + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) > -1 || (e.key === ' ' && e.shiftKey)){ e.preventDefault(); go(c - 1); }
+    else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F'){ plein(); }
+  });
+
+  function plein(){
+    var d = document;
+    if (!d.fullscreenElement && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(function(){});
+    else if (d.exitFullscreen) d.exitFullscreen();
+  }
+  document.querySelector('.fs').addEventListener('click', plein);
+
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('but-sd-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (err) {}
+  document.querySelector('.theme').addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('but-sd-theme', next); } catch (err) {}
+  });
+})();
+</script>
+</body>
+</html>
